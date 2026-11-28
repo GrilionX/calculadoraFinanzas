@@ -18,7 +18,7 @@ before(async () => {
             if (error) { res.writeHead(404).end(); return; }
             res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript' :
                 file.endsWith('.css') ? 'text/css' : file.endsWith('.png') ? 'image/png' : file.endsWith('.webmanifest') ? 'application/manifest+json' : 'text/html');
-            if (file.endsWith('sw.js') && versionWorkerPrueba) data = Buffer.from(data.toString().replace('2026-11-27-registro-apk-1.1.3', '2026-11-23-prueba-' + versionWorkerPrueba));
+            if (file.endsWith('sw.js') && versionWorkerPrueba) data = Buffer.from(data.toString().replace('2026-11-28-destinos-1.1.4', '2026-11-23-prueba-' + versionWorkerPrueba));
             res.end(data);
         });
     });
@@ -1994,7 +1994,7 @@ test('instalación: diagnóstico de solo lectura muestra versión y validez de c
  await page.waitForFunction(()=>!document.getElementById('comprobar-dispositivo').disabled);
  assert.equal(await page.locator('#diagnostico-dispositivo li').count(),5);
  assert.match(await page.locator('#diagnostico-dispositivo').textContent(),/Registros válidos para exportar/);
- assert.match(await page.locator('#version-app').textContent(),/2026-11-27-registro-apk-1.1.3/);
+ assert.match(await page.locator('#version-app').textContent(),/2026-11-28-destinos-1.1.4/);
  assert.equal(await page.evaluate(()=>localStorage.getItem(CLAVE_GUARDADO)),antes);
 });
 test('instalación: diagnóstico detecta archivos ausentes sin borrar registros',async t=>{
@@ -2105,7 +2105,7 @@ async function prepararMontosPrueba(page,total='123456.78'){
   document.querySelectorAll('#porcentajes-nomina input').forEach((el,i)=>{el.value=i===0?'123450':i===1?'6.78':'0';el.dispatchEvent(new Event('input',{bubbles:true}));});
  },total);
 }
-test('reparto 1.1.3: montos exactos, porcentajes y copia tras recarga',async t=>{
+test('reparto 1.1.4: montos exactos, porcentajes y copia tras recarga',async t=>{
  const {page,errors}=await abrir(t);await prepararMontosPrueba(page);
  assert.equal(await page.locator('#confirmar-nomina').isDisabled(),false);
  const datos=await page.evaluate(()=>{
@@ -2118,7 +2118,7 @@ test('reparto 1.1.3: montos exactos, porcentajes y copia tras recarga',async t=>
  await page.evaluate(c=>restaurarCopiaLocal(c),datos.copia);
  assert.deepEqual(await page.evaluate(()=>nominas.at(-1)),datos.n);assert.deepEqual(errors,[]);
 });
-test('reparto 1.1.3: vista parcial y exceso bloquean registro',async t=>{
+test('reparto 1.1.4: vista parcial y exceso bloquean registro',async t=>{
  const {page}=await abrir(t);await prepararMontosPrueba(page,'200000');
  assert.equal(await page.locator('#confirmar-nomina').isDisabled(),true);
  assert.equal(await page.locator('#vista-previa-nomina tr').count(),4);
@@ -2129,7 +2129,7 @@ test('reparto 1.1.3: vista parcial y exceso bloquean registro',async t=>{
  await page.locator('#porcentaje-nomina-0').fill('-1');
  assert.equal(await page.locator('#confirmar-nomina').isDisabled(),true);
 });
-test('reparto 1.1.3: alternar conserva borradores y restablece porcentajes',async t=>{
+test('reparto 1.1.4: alternar conserva borradores y restablece porcentajes',async t=>{
  const {page}=await abrir(t);await prepararMontosPrueba(page);
  const antes=await page.locator('#porcentaje-nomina-0').inputValue();
  await page.locator('[name=modalidad-nomina][value=porcentajes]').check();
@@ -2139,7 +2139,7 @@ test('reparto 1.1.3: alternar conserva borradores y restablece porcentajes',asyn
  await page.locator('#usar-categorias-nomina').click();
  assert.equal(await page.evaluate(()=>modalidadNomina),'porcentajes');
 });
-test('reparto 1.1.3: corrección conserva montos y rechaza copia alterada',async t=>{
+test('reparto 1.1.4: corrección conserva montos y rechaza copia alterada',async t=>{
  const {page}=await abrir(t);await prepararMontosPrueba(page);
  assert.equal(await page.evaluate(()=>{
   registrarNomina({preventDefault(){}});const n=nominas.at(-1),antes=JSON.stringify(n.reparto);
@@ -2149,7 +2149,7 @@ test('reparto 1.1.3: corrección conserva montos y rechaza copia alterada',async
   return !aplicarDatos(copia.datos,true);
  }),true);
 });
-test('reparto 1.1.3: fallo de guardado conserva el borrador por montos',async t=>{
+test('reparto 1.1.4: fallo de guardado conserva el borrador por montos',async t=>{
  const {page}=await abrir(t);await prepararMontosPrueba(page);
  assert.equal(await page.evaluate(()=>{
   const cuantos=nominas.length,set=Storage.prototype.setItem;
@@ -2157,11 +2157,11 @@ test('reparto 1.1.3: fallo de guardado conserva el borrador por montos',async t=
   return nominas.length===cuantos&&modalidadNomina==='montos'&&document.getElementById('porcentaje-nomina-0').value==='123450';
  }),true);
 });
-test('reparto 1.1.3: móvil y contacto visible',async t=>{
+test('reparto 1.1.4: móvil y contacto visible',async t=>{
  const {page}=await abrir(t);await page.setViewportSize({width:360,height:800});await prepararMontosPrueba(page);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
- assert.match(await page.locator('.pie-contacto').textContent(),/1.1.3/);
- assert.equal(await page.locator('.pie-contacto a').getAttribute('href'),'mailto:segundodiana37@gmail.com?subject=Reporte%20de%20error%20-%20Mis%20finanzas%201.1.3');
+ assert.match(await page.locator('.pie-contacto').textContent(),/1.1.4/);
+ assert.equal(await page.locator('.pie-contacto a').getAttribute('href'),'mailto:segundodiana37@gmail.com?subject=Reporte%20de%20error%20-%20Mis%20finanzas%201.1.4');
 });
 
 
@@ -2288,4 +2288,132 @@ test('registro por montos: el botón informa de un guardado fallido y permite re
  await page.reload();
  assert.equal(await page.evaluate(() => nominas.length), 2);
  assert.deepEqual(errors, []);
+});
+
+
+//Retiros con destino: sin duplicar los ingresos
+async function prepararRetiroGestor(page,meta=false) {
+ await page.evaluate(meta=>{
+  const d=crearDatosIniciales();
+  d.nominas=[{version:1,id:'n-retiro',referencia:'Origen ahorro',periodo:'mensual',montoCentavos:100000,
+   reparto:repartirNomina(100000,[{id:'ahorro',nombre:'Ahorro',porcentaje:100}])}];
+  if(!aplicarDatos(d)||!guardar())throw Error('Preparación');
+  if(meta)guardarMetaAhorro('','Meta de prueba','800');
+  const id=meta?mejoras.metas[0].id:'';
+  if(!registrarAhorroVinculado('aportacion','Reserva','500','n-retiro',id))throw Error('Aporte');
+ },meta);
+}
+for(const destino of ['basicos','ocio','deudas','ahorro']){
+ test('retiro a '+destino+': saldo, ingreso, copia y anulación',async t=>{
+  const {page,errors}=await abrir(t);await prepararRetiroGestor(page,true);
+  const antes=await page.evaluate(()=>calcularResumenFinanciero());
+  assert.equal(await page.evaluate(destino=>registrarAhorroVinculado('retiro','Destino nuevo','123.45','',mejoras.metas[0].id,fechaLocalGasto(),destino),destino),true);
+  const result=await page.evaluate(destino=>({
+   saldo:calcularSaldoAhorro(movimientosAhorros),meta:saldosMetas().get(mejoras.metas[0].id),
+   disponible:calcularDisponibleCategoria(nominas[0],destino,obtenerCompromisosNomina()).disponibleCentavos,
+   ingresos:calcularResumenFinanciero().ingresos,copia:crearCopiaLocal()
+  }),destino);
+  assert.equal(result.saldo,37655);assert.equal(result.meta,37655);
+  assert.equal(result.disponible,destino==='ahorro'?62345:12345);assert.equal(result.ingresos,antes.ingresos);
+  await page.reload();
+  assert.equal(await page.evaluate(()=>guardadoHabilitado),true);
+  await page.evaluate(c=>restaurarCopiaLocal(c),result.copia);
+  assert.equal(await page.evaluate(()=>anularMovimientoAhorro(movimientosAhorros.at(-1).id,'Revertir prueba')),true);
+  assert.equal(await page.evaluate(()=>calcularSaldoAhorro(movimientosAhorros)),50000);
+  assert.equal(await page.evaluate(()=>calcularResumenFinanciero().disponible),50000);
+  assert.deepEqual(errors,[]);
+ });
+}
+test('retiro: gastar el destino impide anular y no permite retirar dos veces',async t=>{
+ const {page}=await abrir(t);await prepararRetiroGestor(page);
+ const result=await page.evaluate(()=>{
+  const retiro=registrarAhorroVinculado('retiro','Para gasto','500','','',fechaLocalGasto(),'basicos');
+  const id=movimientosAhorros.at(-1).id;
+  agregarCategoriaGasto('Casa','basicos');
+  const gasto=registrarGastoBasico({nominaId:'n-retiro',categoriaId:'basicos',subcategoriaId:categoriasGastos[0].id,
+   concepto:'Gas',fecha:fechaLocalGasto(),monto:'100'});
+  const copia=JSON.stringify(construirPaquete());
+  const anular=anularMovimientoAhorro(id,'Ya usado');
+  const repetir=registrarAhorroVinculado('retiro','Otra vez','1','','',fechaLocalGasto(),'ocio');
+  return {retiro,gasto,anular,repetir,igual:copia===JSON.stringify(construirPaquete())};
+ });
+ assert.deepEqual(result,{retiro:true,gasto:true,anular:false,repetir:false,igual:true});
+});
+test('retiro: varios ingresos y fallo de almacenamiento revierten toda la operación',async t=>{
+ const {page}=await abrir(t);await prepararRetiroGestor(page);
+ const result=await page.evaluate(()=>{
+  nominas.push({...copiar(nominas[0]),id:'n-2',referencia:'Segundo origen'});guardar();
+  registrarAhorroVinculado('aportacion','Segundo aporte','100','n-2');
+  const antes=JSON.stringify(construirPaquete()),original=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(){throw new DOMException('Sin espacio','QuotaExceededError');};
+  let fallo;try{fallo=registrarAhorroVinculado('retiro','Retiro combinado','550','','',fechaLocalGasto(),'ocio');}
+  finally{Storage.prototype.setItem=original;}
+  const igual=JSON.stringify(construirPaquete())===antes;
+  const ok=registrarAhorroVinculado('retiro','Retiro combinado','550','','',fechaLocalGasto(),'ocio');
+  return {fallo,igual,ok,partes:movimientosAhorros.at(-1).reasignaciones.map(r=>r.montoCentavos),
+   saldo:calcularSaldoAhorro(movimientosAhorros),ingresos:calcularResumenFinanciero().ingresos};
+ });
+ assert.deepEqual(result,{fallo:false,igual:true,ok:true,partes:[50000,5000],saldo:5000,ingresos:200000});
+});
+test('retiro: ahorro anterior y retiros externos conservan su significado',async t=>{
+ const {page}=await abrir(t);await prepararRetiroGestor(page);
+ const result=await page.evaluate(()=>{
+  registrarAhorroVinculado('retiro','Retiro externo anterior','400','','',fechaLocalGasto());
+  const imposible=registrarAhorroVinculado('retiro','Excede remanente','101','','',fechaLocalGasto(),'ocio');
+  const posible=registrarAhorroVinculado('retiro','Remanente','100','','',fechaLocalGasto(),'ocio');
+  const saldo=calcularSaldoAhorro(movimientosAhorros);
+  const d=crearDatosIniciales();d.movimientosAhorros=[{tipo:'aportacion',concepto:'Anterior',montoCentavos:20000}];aplicarDatos(d);guardar();
+  const sinOrigen=registrarAhorroVinculado('retiro','Sin origen','100','','',fechaLocalGasto(),'basicos');
+  const externo=registrarAhorroVinculado('retiro','Externo','100','','',fechaLocalGasto(),'externo');
+  return {imposible,posible,saldo,sinOrigen,externo};
+ });
+ assert.deepEqual(result,{imposible:false,posible:true,saldo:0,sinOrigen:false,externo:true});
+});
+test('retiro móvil: exige destino y confirma el gestor con el botón real',async t=>{
+ const {page,errors}=await abrir(t);await prepararRetiroGestor(page);
+ await page.setViewportSize({width:390,height:844});await navegarPrueba(page,'ahorro');
+ await page.locator('#tipo-movimiento-ahorro').selectOption('retiro');
+ assert.equal(await page.locator('#ahorro-destino-retiro').getAttribute('required'),'');
+ await page.locator('#formulario-ahorro button[type=submit]').click();
+ assert.match(await page.locator('#mensaje-ahorro').textContent(),/Destino del retiro/);
+ assert.equal(await page.evaluate(()=>calcularSaldoAhorro(movimientosAhorros)),50000);
+ await page.locator('#ahorro-destino-retiro').selectOption('basicos');
+ await page.locator('#concepto-ahorro').fill('Retiro desde móvil');
+ await page.locator('#monto-ahorro').fill('100');
+ await page.locator('#formulario-ahorro button[type=submit]').click();
+ assert.match(await page.locator('#mensaje-ahorro').textContent(),/Dinero disponible/);
+ assert.equal(await page.evaluate(()=>calcularSaldoAhorro(movimientosAhorros)),40000);
+ assert.equal(await page.evaluate(()=>calcularResumenFinanciero().ingresos),100000);
+ assert.deepEqual(errors,[]);
+});
+test('tema: Acreedores oscuro, iconos y tasa persistente sin ganancias ficticias',async t=>{
+ const {page}=await abrir(t);
+ await navegarPrueba(page,'acreedores');
+ assert.equal(await page.locator('.grupo-deudas').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(18, 27, 45)');
+ assert.ok(await page.locator('[data-ruta=acreedores]').getAttribute('data-icono'));
+ const result=await page.evaluate(()=>{
+  crearApartado('Gas','tarjeta','150','12');
+  const id=gestion.apartados[0].id,antes=calcularResumenFinanciero();
+  cambiarTasaApartado(id,'15');
+  return {id,antes,despues:calcularResumenFinanciero(),tasa:gestion.apartados[0].tasa,proyeccion:proyectarApartado(10000,15)};
+ });
+ assert.equal(result.tasa,15);assert.equal(result.proyeccion,11500);assert.deepEqual(result.antes,result.despues);
+ await page.reload();assert.equal(await page.evaluate(()=>gestion.apartados[0].tasa),15);
+});
+
+test('retiro: una copia manipulada no puede reutilizar aportes ni cambiar de meta',async t=>{
+ const {page}=await abrir(t);await prepararRetiroGestor(page,true);
+ const result=await page.evaluate(()=>{
+  registrarAhorroVinculado('retiro','Retiro','400','',mejoras.metas[0].id,fechaLocalGasto(),'basicos');
+  const base=construirPaquete(),antes=JSON.stringify(base);
+  const probar=fn=>{const d=copiar(base);fn(d);return aplicarDatos(d,true);};
+  return {
+   duplicado:probar(d=>d.movimientosAhorros.at(-1).reasignaciones.push(copiar(d.movimientosAhorros.at(-1).reasignaciones[0]))),
+   origenAnulado:probar(d=>d.movimientosAhorros[0].anulacion={motivo:'Falso',fecha:new Date().toISOString()}),
+   metaDistinta:probar(d=>d.mejoras.destinosAhorro=d.mejoras.destinosAhorro.filter(a=>a.movimientoId!==d.movimientosAhorros.at(-1).id)),
+   sinMetadatos:probar(d=>delete d.mejoras),
+   intacto:antes===JSON.stringify(construirPaquete())
+  };
+ });
+ assert.deepEqual(result,{duplicado:false,origenAnulado:false,metaDistinta:false,sinMetadatos:false,intacto:true});
 });

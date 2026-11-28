@@ -121,7 +121,7 @@ Se ha añadido un módulo independiente en **js/dominio/base-financiera.mjs**, c
 
 Consulta [el plan técnico y sus criterios de aceptación](docs/proxima-fase.md). No se reconstruyen cuentas ni fechas antiguas por suposición. Antes de integrar el módulo se añadirá una migración explícita, con vista previa, copia y posibilidad de cancelar.
 
-## Versión 1.1.3: diseño oscuro
+## Versión 1.1.4: diseño oscuro
 
 Tema oscuro con acentos violeta y azul, superficies con profundidad, gráficas de anillo, menús desplegables y confirmaciones adaptados. Conserva la navegación lateral izquierda y las vistas independientes.
 
@@ -181,4 +181,15 @@ La suite cubre cálculos, saldos, guardado fallido, copias, borrado, navegación
 La publicación sigue las [instrucciones de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). La instalación depende del soporte del navegador descrito en la [guía de PWA de MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
 ### Verificación de esta entrega
-Para la versión visual 1.1.3 se ejecutaron 24 pruebas existentes de interfaz: formularios, navegación, pantallas pequeñas, texto ampliado, movimiento reducido y actualización sin conexión. Todas pasaron. Se revisaron visualmente escritorio y móvil y los colores de las distintas secciones. Falta comprobar el resultado en el teléfono real.
+Para la versión visual 1.1.4 se ejecutaron 24 pruebas existentes de interfaz: formularios, navegación, pantallas pequeñas, texto ampliado, movimiento reducido y actualización sin conexión. Todas pasaron. Se revisaron visualmente escritorio y móvil y los colores de las distintas secciones. Falta comprobar el resultado en el teléfono real.
+
+
+### Edición 1.1.4 · Retiros y APK
+
+- En Ahorro personal, elige **Retiro**, la meta (o Ahorro general) y el destino: Gastos básicos, Ocio, Deudas/tarjetas o Ahorro disponible. El saldo queda en el gestor elegido bajo el ingreso que financió el ahorro; no se registra otra nómina.
+- Los cambios de reparto quedan en el historial. Anular un retiro revierte también su destino; se impide si el dinero ya se utilizó. Un fallo de guardado revierte la operación completa.
+- El ahorro antiguo sin ingreso vinculado conserva la opción **Retirar fuera de la aplicación**. No se inventa un origen ni se duplican ingresos.
+- **Mis apartados → Tasa anual (%)** permite cambiar la proyección a 12 meses. Es una estimación, no un abono real de intereses.
+- En la APK actualizable: **Datos y copias → Instalación, actualizaciones y datos → Buscar cambios de GitHub → Aplicar**. La pantalla debe mostrar **Edición web 1.1.4**. Si se ofrece primero una versión pendiente anterior, aplícala y vuelve a buscar.
+- Si no aparece el botón de búsqueda, comprueba que sea la APK actualizable, no la primera edición fija. No desinstales ni borres datos para actualizar.
+- Acreedores conserva el fondo oscuro y los selectores incluyen iconos junto al nombre.

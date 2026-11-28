@@ -79,6 +79,7 @@
         <section id="panel-dispositivo" class="panel-dispositivo" aria-label="Aplicación en este dispositivo">
             <div class="estado-dispositivo"><span id="estado-conexion" class="etiqueta-movimiento">Comprobando conexión</span>
             <span id="estado-offline" role="status">Preparando uso sin conexión…</span></div>
+            <p class="edicion-publicada">Edición web 1.1.4 · Retiros con destino, tasas e iconos</p>
             <p id="version-app" class="ayuda">Versión instalada: por comprobar</p>
 <div class="fila-botones"><button id="instalar-app" type="button" hidden>Instalar en mi teléfono</button>
                 <button id="actualizar-app" type="button" hidden>Aplicar actualización disponible</button></div>
@@ -463,7 +464,15 @@
                 </span>
             </div>
 
-            <form id="formulario-ahorro">
+            <form id="formulario-ahorro" novalidate>
+<div id="campo-destino-retiro" hidden>
+<label for="ahorro-destino-retiro">Destino del retiro</label>
+<select id="ahorro-destino-retiro" disabled>
+<option value="">Elige dónde dejarlo disponible</option>
+<option value="basicos">Gastos básicos</option><option value="ocio">Ocio</option>
+<option value="deudas">Deudas / tarjetas</option><option value="ahorro">Ahorro disponible</option>
+<option value="externo">Retirar fuera de la aplicación</option>
+</select></div>
                 <label for="fecha-ahorro">Fecha de la operación</label><input id="fecha-ahorro" type="date" required>
                 <label for="ahorro-meta">Destino del ahorro</label><select id="ahorro-meta"></select><p id="saldo-meta-seleccionada" class="ayuda"></p>
                 <label for="tipo-movimiento-ahorro">Movimiento</label>
@@ -825,8 +834,8 @@
             No es asesoría financiera.
         </p>
     </main>
-<footer class="pie-contacto"><span>Mis finanzas · versión 1.1.3</span>
-<a href="mailto:segundodiana37@gmail.com?subject=Reporte%20de%20error%20-%20Mis%20finanzas%201.1.3">Reportar un error: segundodiana37@gmail.com</a></footer>
+<footer class="pie-contacto"><span>Mis finanzas · versión 1.1.4</span>
+<a href="mailto:segundodiana37@gmail.com?subject=Reporte%20de%20error%20-%20Mis%20finanzas%201.1.4">Reportar un error: segundodiana37@gmail.com</a></footer>
 
     <script src="./js/calculos.js"></script>
     <script src="./js/nominas.js"></script>

@@ -38,7 +38,7 @@ No sumes apartado y pago como dos salidas del mismo dinero. Tampoco es correcto 
 ## 5. Metas de ahorro
 En **Ahorro → Dale un destino a tu ahorro**, crea o edita nombre y objetivo. Puedes archivar metas sin saldo y reactivarlas.
 
-El dinero de una meta forma parte del ahorro personal total. Aportar a una meta consume el presupuesto de ahorro de una nómina; retirar reduce solo el saldo de ese destino. No devuelve disponibilidad a la nómina original.
+El dinero de una meta forma parte del ahorro personal total. Aportar a una meta consume el presupuesto de ahorro de una nómina; al retirar puedes elegir un gestor de destino. El dinero vuelve a estar disponible bajo el ingreso original y se recalcula su reparto, sin añadir ingresos. La opción «Retirar fuera de la aplicación» solo descuenta ahorro; se conserva para retiros externos y saldos anteriores sin nómina vinculada.
 
 El formulario de ahorro permite elegir **Ahorro general** o una meta activa. También puedes reclasificar movimientos existentes con identificador desde **Asignar ahorro ya registrado**. Se comprueba que no quede saldo negativo en ningún punto del historial de cada destino, no solo en el total final. Por ello puede ser necesario corregir o reclasificar primero un retiro relacionado. Los movimientos antiguos sin identificador permanecen en ahorro general.
 

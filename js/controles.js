@@ -1,3 +1,18 @@
+//Iconos de apoyo: los nombres siguen siendo la referencia
+function iconoSeleccion(valor,texto="") {
+ const clave=String(valor).toLowerCase(),nombre=String(texto).toLowerCase();
+ if (!clave) return "◇";
+ if (/ahorro|meta/.test(clave+" "+nombre)) return "◈";
+ if (/deuda|acreedor/.test(clave+" "+nombre)) return "⇄";
+ if (/basicos|gasto/.test(clave+" "+nombre)) return "▤";
+ if (/ocio/.test(clave+" "+nombre)) return "✦";
+ if (/tarjeta|credito|débito|debito/.test(clave+" "+nombre)) return "▰";
+ if (/efectivo|cuenta/.test(clave+" "+nombre)) return "▣";
+ if (/retiro|externo/.test(clave)) return "↗";
+ if (/aportacion/.test(clave)) return "+";
+ if (/semanal|catorcenal|quincenal|mensual|unico/.test(clave)) return "▦";
+ return "•";
+}
 //Selectores y movimiento
 const controlesSelect=new WeakMap();
 let selectorAbierto=null,contadorSelect=0;
@@ -9,6 +24,7 @@ function cerrarSelector(){
 function sincronizarSelector(select){
  const c=controlesSelect.get(select);if(!c)return;
  const texto=select.selectedOptions[0]?.textContent||"Selecciona una opción";
+ c.boton.dataset.icono=iconoSeleccion(select.value,texto);
  if(c.boton.textContent!==texto)c.boton.textContent=texto;
  if(c.boton.disabled!==select.disabled)c.boton.disabled=select.disabled;
  c.boton.setAttribute("aria-required",String(select.required));
@@ -23,7 +39,7 @@ function abrirSelector(select){
  const lista=document.createElement("div");lista.className="lista-select";lista.id=c.boton.id+"-opciones";lista.setAttribute("role","listbox");lista.setAttribute("aria-label",c.boton.getAttribute("aria-label"));
  c.lista=lista;c.select=select;c.firma=JSON.stringify([...select.options].map(o=>[o.value,o.textContent,o.disabled]));c.indice=Math.max(0,select.selectedIndex);
  const elegir=i=>{const o=select.options[i];if(!o||o.disabled)return;select.selectedIndex=i;cerrarSelector();select.dispatchEvent(new Event("input",{bubbles:true}));select.dispatchEvent(new Event("change",{bubbles:true}));sincronizarSelector(select);if(c.boton.isConnected)c.boton.focus({preventScroll:true});};
- [...select.options].forEach((o,i)=>{const el=document.createElement("div");el.id=lista.id+"-"+i;el.className="opcion-select";el.setAttribute("role","option");el.setAttribute("aria-selected",String(o.selected));el.setAttribute("aria-disabled",String(o.disabled));el.textContent=o.textContent;el.addEventListener("pointerdown",e=>e.preventDefault());el.onclick=()=>elegir(i);lista.append(el);});
+ [...select.options].forEach((o,i)=>{const el=document.createElement("div");el.id=lista.id+"-"+i;el.className="opcion-select";el.setAttribute("role","option");el.setAttribute("aria-selected",String(o.selected));el.setAttribute("aria-disabled",String(o.disabled));el.textContent=o.textContent;el.dataset.icono=iconoSeleccion(o.value,o.textContent);el.setAttribute("aria-label",o.textContent);el.addEventListener("pointerdown",e=>e.preventDefault());el.onclick=()=>elegir(i);lista.append(el);});
  c.elegir=elegir;document.body.append(lista);selectorAbierto=c;c.boton.setAttribute("aria-expanded","true");c.boton.setAttribute("aria-controls",lista.id);
  const r=c.boton.getBoundingClientRect();c.posicion={top:r.top,left:r.left};
  const ancho=Math.min(Math.max(r.width,200),innerWidth-24),abajo=innerHeight-r.bottom-12;

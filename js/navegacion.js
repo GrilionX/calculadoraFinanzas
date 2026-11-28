@@ -52,6 +52,9 @@ function sincronizarNavLateral(ruta) {
     if(ruta===undefined){try{ruta=decodeURIComponent(location.hash.slice(1));}catch{return;}}
     const config=rutaLateral(ruta);if(!config)return;
     for(const b of panelNavegacion.querySelectorAll("[data-ruta]")){
+        const iconos={ingresos:"↙",gastos:"▤",destinos:"▣",actividad:"≋",cuentas:"▰",simulador:"▦",ahorro:"◈",emergencia:"✧","nuevo-fondo":"+",deudas:"⇄",acreedores:"♙",tarjetas:"▰",datos:"▥",correcciones:"✎"};
+        b.dataset.icono=iconos[b.dataset.ruta]??"✧";
+        b.setAttribute("aria-label",b.textContent.trim());
         if(b.dataset.ruta===ruta)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
     }
     const rama=panelNavegacion.querySelector('[data-grupo="'+config.grupo+'"]');if(rama)rama.open=true;

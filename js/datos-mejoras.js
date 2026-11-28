@@ -41,7 +41,7 @@ function saldosMetas(datos = mejoras, movimientos = movimientosAhorros) {
     return saldos;
 }
 function limpiarMejoras(valor, paquete) {
-    if (valor === undefined) return mejorasIniciales();
+    if (valor === undefined) return paquete.movimientosAhorros.some(m => m.reasignaciones) ? null : mejorasIniciales();
     if (!valor || valor.version !== 1) return null;
     const campos = ["fechas", "vencimientos", "metas", "destinosAhorro", "recurrentes", "ingresosAnulados", "cambiosIngresos"];
     if (campos.some(c => !Array.isArray(valor[c]))) return null;
@@ -58,6 +58,7 @@ function limpiarMejoras(valor, paquete) {
         if (d.destinosAhorro.some(a => !a || !paquete.movimientosAhorros.some(m => m.id === a.movimientoId) ||
             !d.metas.some(m => m.id === a.metaId)) || !unicos(d.destinosAhorro, a => a.movimientoId)) return null;
         saldosMetas(d, paquete.movimientosAhorros);
+        fuentesDisponiblesAhorro({...paquete, mejoras:d});
         const gastosIds = new Set(paquete.gastosBasicos.map(g => g.id));
         const confirmados = new Set();
         for (const r of d.recurrentes) {

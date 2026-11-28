@@ -1483,13 +1483,23 @@ function mostrarAhorro() {
 
 function registrarMovimientoAhorro(evento) {
     evento.preventDefault();
+    const invalido = [...formularioAhorro.elements].find(c => c.willValidate && !c.validity.valid);
+    if (invalido) {
+        mensajeAhorro.className = "aviso error";
+        mensajeAhorro.textContent = (invalido.labels?.[0]?.textContent.trim() || "Campo") + ": revisa o completa este dato.";
+        mensajeAhorro.tabIndex = -1;
+        mensajeAhorro.focus({preventScroll:true});
+        mensajeAhorro.scrollIntoView({block:"nearest"});
+        return;
+    }
     const ok = registrarAhorroVinculado(campoTipoAhorro.value, campoConceptoAhorro.value.trim(),
         campoMontoAhorro.value, document.getElementById("ahorro-nomina").value,
-        document.getElementById("ahorro-meta").value, document.getElementById("fecha-ahorro").value);
+        document.getElementById("ahorro-meta").value, document.getElementById("fecha-ahorro").value,
+        document.getElementById("ahorro-destino-retiro").value);
     if (ok) { campoConceptoAhorro.value = ""; campoMontoAhorro.value = ""; }
     mensajeAhorro.className = ok ? "aviso ok" : "aviso error";
-    mensajeAhorro.textContent = ok ? "Movimiento registrado con su origen." :
-        "No se registró. Revisa la fecha, el concepto, la nómina y el saldo del destino de ahorro elegido.";
+    mensajeAhorro.textContent = ok ? (campoTipoAhorro.value === "retiro" && document.getElementById("ahorro-destino-retiro").value !== "externo" ? "Retiro guardado. Dinero disponible en el destino elegido, dentro de su ingreso de origen." : "Movimiento registrado con su origen.") :
+        ultimoErrorAhorro || "No se registró. Revisa la fecha, el concepto, la nómina y el saldo del destino de ahorro elegido.";
 }
 
 //Eventos
